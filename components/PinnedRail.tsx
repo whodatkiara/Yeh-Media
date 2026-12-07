@@ -28,12 +28,15 @@ export default function PinnedRail({
   children,
   title,
   caption,
+  action,
   nudge = false,
 }: {
   children: ReactNode;
   // Optional heading above the row (used for the stills sections).
   title?: string;
   caption?: string;
+  // Optional button under the row.
+  action?: ReactNode;
   // Once, shortly after load, slide the row a little to the side and let it
   // settle back, so it is clear the films move. Only meant for the first rail
   // on a page.
@@ -255,6 +258,9 @@ export default function PinnedRail({
             ))}
           </div>
         </div>
+        {action && (
+          <div className="mx-auto mt-6 w-full max-w-xs px-6 md:mt-10">{action}</div>
+        )}
       </div>
     </section>
   );

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { projects } from "@/components/Portfolio";
 import PinnedRail from "@/components/PinnedRail";
 import RailPageHeader from "@/components/RailPageHeader";
+import RailCaseLink from "@/components/RailCaseLink";
 
 const RAIL_H = "h-[46svh] md:h-[62svh] max-h-[700px]";
 
@@ -56,6 +57,7 @@ export default function WorkStillsView() {
             nudge={index === 0}
             title={project.project}
             caption={`${project.tag} · ${photos.length} photos`}
+            action={<RailCaseLink project={project.project} />}
           >
             {photos.map((m, i) => (
               <Still key={m.src} src={m.src} alt={`${project.project}, photo ${i + 1}`} />

@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { projects, type Project } from "@/components/Portfolio";
 import PinnedRail from "@/components/PinnedRail";
 import RailPageHeader from "@/components/RailPageHeader";
+import RailCaseLink from "@/components/RailCaseLink";
+import { caseStudyFor, teaserFor } from "@/data/case-studies";
 import { useVideoErrorRetry } from "@/lib/use-video-retry";
 
 // Row height: kept modest on phones so the neighbouring clips still peek in
@@ -39,6 +41,8 @@ function RailVideo({
   const ref = useRef<HTMLVideoElement>(null);
   useVideoErrorRetry(ref);
   const size = sizeFor(project.aspect ?? "9/16");
+  const study = caseStudyFor(project.project);
+  const teaser = study ? teaserFor(study) : undefined;
   return (
     <figure>
       <div
@@ -61,6 +65,15 @@ function RailVideo({
       <figcaption className="mt-3 font-mono text-[10px] uppercase tracking-[0.2em] text-black/50">
         {project.tag} · {project.project}
       </figcaption>
+      {/* w-0 min-w-full keeps the words from widening the item past its clip.
+          The numbers line is always there, blank if there are none, so every
+          clip sits at the same height in the row. */}
+      <div className="mt-3 w-0 min-w-full">
+        <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.1em] text-black md:text-[11px] md:tracking-[0.2em]">
+          {teaser ?? "\u00a0"}
+        </p>
+        <RailCaseLink project={project.project} />
+      </div>
     </figure>
   );
 }
